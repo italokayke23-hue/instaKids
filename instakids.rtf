@@ -1,0 +1,186 @@
+{\rtf1\fbidis\ansi\deff0\nouicompat{\fonttbl{\f0\fnil\fcharset0 Calibri;}{\f1\fnil\fcharset1 Segoe UI Symbol;}{\f2\fnil\fcharset1 Segoe UI Symbol;}{\f3\fnil Calibri;}}
+{\*\generator Riched20 6.2.9200}\viewkind4\uc1 
+\pard\sa200\sl276\slmult1\f0\fs22\lang22 <!DOCTYPE html>\par
+<html lang="pt-br">\par
+<head>\par
+    <meta charset="UTF-8">\par
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">\par
+    <title>InstaKids Oficial \f1\lang1046\u-10180?\u-8440?\f0 </title>\par
+    <style>\par
+        :root \{ --kids-pink: #FF6B6B; --kids-blue: #4D96FF; --kids-yellow: #FFD93D; --kids-green: #6BCB77; \}\par
+        body \{ font-family: 'Comic Sans MS', sans-serif; background: #f0f2f5; margin: 0; display: flex; justify-content: center; height: 100vh; overflow: hidden; \}\par
+        .app-container \{ width: 100%; max-width: 450px; background: white; position: relative; display: flex; flex-direction: column; height: 100vh; \}\par
+        \par
+        /* LOGIN */\par
+        #login-screen \{ position: absolute; inset: 0; background: white; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; \}\par
+        .input-box \{ padding: 12px; border-radius: 12px; border: 2px solid var(--kids-blue); width: 80%; margin: 10px 0; font-family: inherit; \}\par
+\par
+        /* TELAS */\par
+        .screen \{ display: none; flex: 1; overflow-y: auto; padding-bottom: 80px; height: 100%; position: relative; \}\par
+        .active \{ display: flex; flex-direction: column; \}\par
+\par
+        /* FEED */\par
+        .post \{ border-bottom: 8px solid #f0f2f5; background: white; position: relative; \}\par
+        .post-img \{ width: 100%; display: block; cursor: pointer; \}\par
+        .like-heart-ani \{ position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); color: white; font-size: 80px; transition: 0.3s; pointer-events: none; text-shadow: 0 0 15px rgba(0,0,0,0.3); z-index: 5; \}\par
+\par
+        /* NAV */\par
+        nav \{ position: absolute; bottom: 0; width: 100%; height: 65px; background: white; display: flex; justify-content: space-around; align-items: center; border-top: 2px solid #eee; z-index: 100; \}\par
+        .nav-btn \{ font-size: 28px; cursor: pointer; background: none; border: none; \}\par
+        \par
+        /* PERFIL */\par
+        .profile-header \{ padding: 20px; text-align: center; border-bottom: 1px solid #eee; \}\par
+        .profile-pic \{ width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--kids-pink); object-fit: cover; \}\par
+        .grid \{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; \}\par
+        .grid-item \{ aspect-ratio: 1; background: #eee; overflow: hidden; \}\par
+        .grid-item img, .grid-item video \{ width: 100%; height: 100%; object-fit: cover; \}\par
+    </style>\par
+</head>\par
+<body>\par
+\par
+<div class="app-container">\par
+    \par
+    <div id="login-screen">\par
+        <h1 style="color: var(--kids-pink); font-size: 45px; margin-bottom: 0;">InstaKids</h1>\par
+        <p style="color: var(--kids-blue); margin-top: 0;">O seu mundo colorido! \f2\u10024?\f0 </p>\par
+        <input type="number" id="age-input" class="input-box" placeholder="Sua idade">\par
+        <input type="text" id="name-input" class="input-box" placeholder="Nome de usu\'e1rio">\par
+        <button onclick="startApp()" style="background:var(--kids-green); color:white; border:none; padding:15px 40px; border-radius:25px; cursor:pointer; font-weight:bold; font-size:16px;">ENTRAR NO INSTAKIDS</button>\par
+    </div>\par
+\par
+    <div id="home" class="screen active">\par
+        <header style="padding:15px; border-bottom:1px solid #eee; font-weight:bold; color:var(--kids-pink); font-size:24px; text-align:center;">InstaKids</header>\par
+        <div id="feed-list">\par
+            <div style="padding: 40px; text-align: center; color: #888;">\par
+                <p style="font-size: 40px;">\f1\u-10179?\u-8968?\f0 </p>\par
+                Ainda n\'e3o h\'e1 nada por aqui. Poste sua primeira foto!\par
+            </div>\par
+        </div>\par
+    </div>\par
+\par
+    <div id="reels-screen" class="screen" style="background:#000;">\par
+        <div id="live-badge" style="position:absolute; top:20px; left:20px; background:red; color:white; padding:5px 10px; border-radius:5px; font-weight:bold; display:none; z-index:10;">\f1\u-10179?\u-8908?\f3  \f0 AO VIVO</div>\par
+        <video id="camera-preview" style="width:100%; height:100%; object-fit:cover;" autoplay playsinline muted></video>\par
+        <div style="position:absolute; bottom:100px; width:100%; display:flex; justify-content:center; gap:20px; z-index:20;">\par
+            <button onclick="toggleLive()" style="background:red; color:white; border:none; padding:10px 20px; border-radius:15px; font-weight:bold;">LIVE</button>\par
+            <button onclick="takePhoto()" style="width:65px; height:65px; border-radius:50%; border:5px solid white; background:transparent; cursor:pointer;"></button>\par
+        </div>\par
+    </div>\par
+\par
+    <div id="profile" class="screen">\par
+        <div class="profile-header">\par
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="profile-pic">\par
+            <h3 id="p-name" style="margin: 10px 0 0;">Usu\'e1rio</h3>\par
+            <p id="p-age" style="margin: 0; color: #888;">0 anos</p>\par
+            <div style="margin-top: 10px; display: flex; justify-content: center; gap: 20px;">\par
+                <span><b>0</b><br>Posts</span>\par
+                <span><b>1.2k</b><br>Seguidores</span>\par
+            </div>\par
+        </div>\par
+        <div class="grid" id="profile-grid"></div>\par
+    </div>\par
+\par
+    <nav>\par
+        <button class="nav-btn" onclick="changeScreen('home')">\f1\u-10180?\u-8224?\f0 </button>\par
+        <button class="nav-btn" onclick="alert('Explorar em breve!')">\f1\u-10179?\u-8947?\f0 </button>\par
+        <button class="nav-btn" onclick="changeScreen('reels-screen')">\f1\u-10180?\u-8276?\f0 </button>\par
+        <button class="nav-btn" onclick="takePhoto()">\f1\u-10179?\u-8968?\f0 </button>\par
+        <button class="nav-btn" onclick="changeScreen('profile')">\f1\u-10179?\u-9116?\f0 </button>\par
+    </nav>\par
+</div>\par
+\par
+<script>\par
+    let myName, myAge, stream, isLive = false;\par
+\par
+    function startApp() \{\par
+        myAge = document.getElementById('age-input').value;\par
+        myName = document.getElementById('name-input').value;\par
+        if(myAge >= 15) return alert("O InstaKids \'e9 apenas para menores de 15 anos!");\par
+        if(!myName) return alert("Por favor, digite um nome!");\par
+        \par
+        document.getElementById('p-name').innerText = myName;\par
+        document.getElementById('p-age').innerText = myAge + " anos";\par
+        document.getElementById('login-screen').style.display = 'none';\par
+    \}\par
+\par
+    async function changeScreen(id) \{\par
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));\par
+        document.getElementById(id).classList.add('active');\par
+        if(id === 'reels-screen') \{\par
+            stream = await navigator.mediaDevices.getUserMedia(\{video: true, audio: true\});\par
+            document.getElementById('camera-preview').srcObject = stream;\par
+        \} else if(stream) \{\par
+            stream.getTracks().forEach(t => t.stop());\par
+            document.getElementById('live-badge').style.display = 'none';\par
+            isLive = false;\par
+        \}\par
+    \}\par
+\par
+    function toggleLive() \{\par
+        isLive = !isLive;\par
+        document.getElementById('live-badge').style.display = isLive ? 'block' : 'none';\par
+        if(isLive) alert("Voc\'ea est\'e1 AO VIVO no InstaKids! \f1\u-10179?\u-8908?\f0 ");\par
+    \}\par
+\par
+    async function takePhoto() \{\par
+        const s = await navigator.mediaDevices.getUserMedia(\{video: true\});\par
+        const v = document.createElement('video'); v.srcObject = s; await v.play();\par
+        const c = document.createElement('canvas');\par
+        c.width = v.videoWidth; c.height = v.videoHeight;\par
+        c.getContext('2d').drawImage(v, 0, 0);\par
+        const img = c.toDataURL('image/png');\par
+        \par
+        postToInstaKids(img);\par
+        s.getTracks().forEach(t => t.stop());\par
+        alert("Publicado com sucesso! \f1\u10084?\u-497?\f0 ");\par
+        changeScreen('home');\par
+    \}\par
+\par
+    function postToInstaKids(url) \{\par
+        const id = Date.now();\par
+        const feed = document.getElementById('feed-list');\par
+        if(feed.innerText.includes("Ainda n\'e3o h\'e1 nada")) feed.innerHTML = "";\par
+        \par
+        const post = document.createElement('div');\par
+        post.className = 'post';\par
+        post.innerHTML = `\par
+            <div style="padding:10px"><b>$\{myName\}</b> \f3\bullet  InstaKids</div>\par
+            <div style="position:relative">\par
+                <img src="$\{url\}" class="post-img" ondblclick="likePost('$\{id\}')">\par
+                <div class="like-heart-ani" id="ani-$\{id\}">\f1\u10084?\u-497?\f0 </div>\par
+            </div>\par
+            <div style="padding:10px">\par
+                <span id="heart-$\{id\}" onclick="likePost('$\{id\}')" style="font-size:25px; cursor:pointer; color:gray;">\f1\u10084?\u-497?\f0 </span>\par
+                <br>\par
+                <b id="count-$\{id\}">0</b> curtidas\par
+            </div>\par
+        `;\par
+        feed.prepend(post);\par
+\par
+        const grid = document.getElementById('profile-grid');\par
+        const item = document.createElement('div');\par
+        item.className = 'grid-item';\par
+        item.innerHTML = `<img src="$\{url\}">`;\par
+        grid.prepend(item);\par
+    \}\par
+\par
+    function likePost(id) \{\par
+        const heart = document.getElementById('heart-' + id);\par
+        const ani = document.getElementById('ani-' + id);\par
+        const count = document.getElementById('count-' + id);\par
+        \par
+        heart.style.color = 'red';\par
+        ani.style.transform = 'translate(-50%, -50%) scale(1.5)';\par
+        ani.style.opacity = '1';\par
+        count.innerText = parseInt(count.innerText) + 1;\par
+\par
+        setTimeout(() => \{\par
+            ani.style.transform = 'translate(-50%, -50%) scale(0)';\par
+            ani.style.opacity = '0';\par
+        \}, 500);\par
+    \}\par
+</script>\par
+</body>\par
+</html>\lang22\par
+}
+ 
